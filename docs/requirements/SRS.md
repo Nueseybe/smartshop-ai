@@ -4,8 +4,8 @@
 | Document Information | Details |
 |---|---|
 | Project | SmartShop AI |
-| Document Version | 0.1.0 |
-| Status | Draft |
+| Document Version | 0.1.1 |
+| Status | Approved - Initial Requirements Baseline |
 | Author | Nuseybe Karakurt |
 | Created Date | 2026-11-26 |
 | Sprint | Sprint 1 |
@@ -1337,20 +1337,12 @@ implementation or confirmed test results.
 | AC-003 | FR-003, BR-003, BR-006 | A consumer cannot access administrator-only resources. |
 | AC-004 | BR-002, BR-005 | Unauthenticated and disabled accounts cannot access protected functionality. |
 
-### 13.12.1 Localization and Currency
-
-| ID | Related Requirements | Acceptance Criteria |
-|---|---|---|
-| AC-059 | FR-038 | All critical MVP user journeys provide an English user interface, including navigation, forms, validation messages, and application states. |
-| AC-060 | FR-039, BR-017, BR-020 | Product offer prices are displayed in CHF, and incompatible currencies are not compared directly. |
-
-
 ### 13.3 Product Catalog
 
 | ID | Related Requirements | Acceptance Criteria |
 |---|---|---|
-| AC-005 | FR-005, FR-006 | An authorized administrator can create and update valid product records. |
-| AC-006 | BR-007, BR-008, BR-012 | Invalid product identifiers and category references are rejected. |
+| AC-005 | FR-005, FR-006 | An authorized administrator can create, update, and archive valid product records. Unauthorized operations are rejected. |
+| AC-006 | FR-006, BR-007, BR-008, BR-009, BR-012 | Invalid product identifiers, category references, brand references, and category-specific attribute values are rejected. |
 | AC-007 | BR-011, BR-024 | Archived and unpublished products are excluded from public catalog results. |
 
 ### 13.4 Product Search and Ranking
@@ -1477,6 +1469,14 @@ as proof of complete WCAG 2.2 AA compliance.
 | AC-056 | NFR-052, NFR-053 | The documented local environment can be started using Docker Compose. |
 | AC-057 | MVP-010, QG-012 | A working MVP can be deployed and demonstrated in the approved cloud environment. |
 | AC-058 | NFR-021 | Database backup and restoration procedures are documented and tested before the applicable production release. |
+
+### 13.12.1 Localization and Currency
+
+| ID | Related Requirements | Acceptance Criteria |
+|---|---|---|
+| AC-059 | FR-038 | All critical MVP user journeys provide an English user interface, including navigation, forms, validation messages, and application states. |
+| AC-060 | FR-039, BR-017, BR-020 | Product offer prices are displayed in CHF, and incompatible currencies are not compared directly. |
+
 
 ### 13.13 Requirements Traceability Matrix
 
@@ -1760,13 +1760,11 @@ the SmartShop AI engineering documentation.
 
 | Version | Date | Description |
 |---|---|---|
-| 0.1.0 | 2026-11-26 | Initial requirements specification draft. |
+| 0.1.1 | 2026-11-29 | Corrected section ordering and refined catalog acceptance criteria. |
 
 ---
 
 ## Appendix C — Document Review Status
-
-The SRS is currently a draft.
 
 The document shall be reviewed for:
 
@@ -1778,8 +1776,14 @@ The document shall be reviewed for:
 - Technical feasibility.
 - Identified dependencies and constraints.
 
-Following review and approval, the document shall
-serve as the initial requirements baseline.
+## Appendix C — Document Review Status
+
+The SRS has been reviewed and approved as the
+initial requirements baseline for SmartShop AI.
+
+Version 0.1.1 incorporates documentation corrections
+and refined catalog acceptance criteria identified
+during the system design review.
 
 Future requirement changes shall be version-controlled
 and documented through the project's change
