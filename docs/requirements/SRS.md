@@ -4,7 +4,7 @@
 | Document Information | Details |
 |---|---|
 | Project | SmartShop AI |
-| Document Version | 0.1.1 |
+| Document Version | 0.1.2 |
 | Status | Approved - Initial Requirements Baseline |
 | Author | Nuseybe Karakurt |
 | Created Date | 2026-11-26 |
@@ -332,7 +332,7 @@ and shall be validated through testing and measurement.
 
 | ID | Requirement |
 |---|---|
-| NFR-009 | All production network communication shall use HTTPS. |
+| NFR-009 | All production HTTP-based communication shall use HTTPS. Database connections and other non-HTTP network communication shall use appropriate authenticated and encrypted transport mechanisms. |
 | NFR-010 | Protected resources shall enforce server-side authorization. |
 | NFR-011 | All external inputs shall be validated before processing. |
 | NFR-012 | Secrets and API credentials shall not be committed to source control. |
@@ -1761,6 +1761,7 @@ the SmartShop AI engineering documentation.
 | Version | Date | Description |
 |---|---|---|
 | 0.1.1 | 2026-11-29 | Corrected section ordering and refined catalog acceptance criteria. |
+| 0.1.2 | 2026-12-03 | Refined production transport security requirements during the database design review. |
 
 ---
 
@@ -1776,14 +1777,16 @@ The document shall be reviewed for:
 - Technical feasibility.
 - Identified dependencies and constraints.
 
-## Appendix C — Document Review Status
-
 The SRS has been reviewed and approved as the
 initial requirements baseline for SmartShop AI.
 
 Version 0.1.1 incorporates documentation corrections
 and refined catalog acceptance criteria identified
 during the system design review.
+
+Version 0.1.2 refines production transport security
+requirements identified during the database
+design review.
 
 Future requirement changes shall be version-controlled
 and documented through the project's change
