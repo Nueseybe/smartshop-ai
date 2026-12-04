@@ -5,7 +5,7 @@
 |---|---|
 | Project | SmartShop AI |
 | Document Version | 0.1.0 |
-| Status | Reviewed - Pending Pull Request |
+| Status | Approved - Initial Architecture Baseline |
 | Author | Nuseybe Karakurt |
 | Created Date | 2026-11-27 |
 | Sprint | Sprint 1 |
@@ -110,7 +110,7 @@ This document is intended for:
 | Document | Location | Status |
 |---|---|---|
 | Software Requirements Specification | ../requirements/SRS.md | Initial baseline |
-| Entity Relationship Diagram | ERD.md | Planned |
+| Entity Relationship Diagram | ERD.md | Draft prepared - Pending final review |
 | Architecture Decision Records | adr/ | Planned |
 | Sprint Documentation | ../sprints/ | Planned |
 | Project Overview | ../../README.md | Existing |
@@ -2502,16 +2502,19 @@ required by the implementation scope.
 
 ```mermaid
 erDiagram
-    CATEGORY o|--o{ CATEGORY : contains
+    CATEGORY |o--o{ CATEGORY : contains
     CATEGORY ||--o{ PRODUCT : classifies
-    BRAND o|--o{ PRODUCT : identifies
-    PRODUCT ||--|{ PRODUCT_VARIANT : contains
+    BRAND |o--o{ PRODUCT : identifies
+    PRODUCT ||--o{ PRODUCT_VARIANT : contains
     PRODUCT_VARIANT ||--o{ PRODUCT_IDENTIFIER : has
     PRODUCT_VARIANT ||--o{ OFFER : receives
     MERCHANT ||--o{ OFFER : publishes
     DATA_SOURCE ||--o{ OFFER : supplies
     PRODUCT_VARIANT ||--o{ PRODUCT_EMBEDDING : represents
+    DATA_SOURCE |o--o{ PRODUCT : supplies
+    DATA_SOURCE |o--o{ PRODUCT_IDENTIFIER : documents
 ```
+
 
 The diagram represents the main conceptual
 relationships of the initial product catalog.
@@ -2529,6 +2532,23 @@ different merchants.
 
 Detailed cardinality rules and foreign key
 constraints shall be defined in the ERD document.
+
+Canonical products and product identifiers
+may reference an optional primary data source.
+
+These relationships support catalog provenance
+and identifier conflict investigation.
+
+Every commercial offer shall continue to
+reference exactly one data source.
+
+Imported product records shall retain sufficient
+source information to satisfy the applicable
+data licensing and traceability requirements.
+
+Detailed foreign key definitions, nullability,
+and referential actions are specified in ERD.md.
+
 
 ### 7.7 Product and Product Variant Design
 
@@ -15374,7 +15394,9 @@ shall be documented and reviewed.
 
 | Version | Date | Description | Status |
 |---|---|---|---|
-| 0.1.0 | 2026-11-27 | Initial conceptual system design covering Sections 1-18. | Draft - Pending Review |
+| 0.1.0 | 2026-11-27 | Initial conceptual system design covering Sections 1-18. | Approved - Initial Architecture Baseline |
+| 0.1.1 | 2026-12-03 | Aligned database provenance relationships and architecture documentation with the initial database design. | Reviewed - Pending Pull Request |
+
 
 ## Appendix B — Related Project Issues
 
@@ -15403,12 +15425,14 @@ shall be documented and reviewed.
 | Diagram Validation | Complete - Manual Review |
 | Technical Consistency Review | Complete - Initial Review |
 | Security Design Review | Partial - Implementation Verification Pending |
-| Pull Request Review | Pending |
-| Development Branch Integration | Pending |
+| Pull Request Review | Complete |
+| Development Branch Integration | Complete |
 
 Document status:
 
-Reviewed - Pending Pull Request.
+Approved - Initial Architecture Baseline.
+
+
 
 ---
 
