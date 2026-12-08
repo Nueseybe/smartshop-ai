@@ -4,13 +4,13 @@
 | Document Information | Details |
 |---|---|
 | Project | SmartShop AI |
-| Document Version | 0.1.0 |
+| Document Version | 0.1.1 |
 | Status | Approved - Initial Architecture Baseline |
 | Author | Nuseybe Karakurt |
 | Created Date | 2026-11-27 |
 | Sprint | Sprint 1 |
 | Related Issue | #3 |
-| Requirements Baseline | SRS v0.1.1 |
+| Requirements Baseline | SRS v0.1.2 |
 | Architecture Style | Modular Monolith |
 
 ---
@@ -110,7 +110,7 @@ This document is intended for:
 | Document | Location | Status |
 |---|---|---|
 | Software Requirements Specification | ../requirements/SRS.md | Initial baseline |
-| Entity Relationship Diagram | ERD.md | Draft prepared - Pending final review |
+| Entity Relationship Diagram | ERD.md | Initial database design baseline |
 | Architecture Decision Records | adr/ | Planned |
 | Sprint Documentation | ../sprints/ | Planned |
 | Project Overview | ../../README.md | Existing |
@@ -15395,7 +15395,7 @@ shall be documented and reviewed.
 | Version | Date | Description | Status |
 |---|---|---|---|
 | 0.1.0 | 2026-11-27 | Initial conceptual system design covering Sections 1-18. | Approved - Initial Architecture Baseline |
-| 0.1.1 | 2026-12-03 | Aligned database provenance relationships and architecture documentation with the initial database design. | Reviewed - Pending Pull Request |
+| 0.1.1 | 2026-12-03 | Aligned database provenance relationships and architecture documentation with the initial database design. | Approved - Initial Architecture Baseline |
 
 
 ## Appendix B — Related Project Issues
