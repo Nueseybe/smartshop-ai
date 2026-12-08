@@ -6,12 +6,12 @@
 |---|---|
 | Project | SmartShop AI |
 | Document Type | Database Design Document |
-| Document Version | 0.1.0 |
+| Document Version | 0.1.1 |
 | Status | Reviewed - Pending Pull Request |
 | Author | Nuseybe Karakurt |
 | Created Date | 2026-11-29 |
 | Sprint | Sprint 1 - Project Foundation |
-| Related Issue | SSAI-004 (#4) |
+| Related Issue | SSAI-004 (#4), SSAI-005 (#5) |
 | Requirements Baseline | SRS v0.1.2 |
 | Architecture Baseline | SDD v0.1.1 |
 | Database System | PostgreSQL |
@@ -3241,24 +3241,42 @@ and indexing strategy.
 
 ### 4.29 Logical Data Model Open Decisions
 
+The following register preserves open decisions
+identified during logical data modeling.
+
+The LOG-OD identifiers represent preliminary
+logical design decisions.
+
+The consolidated DB-OD register in Section 18.26
+shall remain authoritative for implementation
+decision tracking.
+
 | ID | Decision | Required Before |
 |---|---|---|
-| DB-OD-001 | Email normalization and identity synchronization | Identity implementation |
-| DB-OD-002 | Brand normalization and collision resolution | Catalog implementation |
-| DB-OD-003 | Category-specific attribute schema | Section 11 completion |
-| DB-OD-004 | Variant configuration identity | Section 11 completion |
-| DB-OD-005 | Identifier namespace and uniqueness policy | Identifier implementation |
-| DB-OD-006 | Offer identity when external identifiers are unavailable | Offer implementation |
-| DB-OD-007 | Offer verification and freshness policy | Product comparison release |
-| DB-OD-008 | Multi-source and field-level provenance requirements | External data integration |
-| DB-OD-009 | Embedding model and vector dimensions | Section 13 and semantic search implementation |
-| DB-OD-010 | Embedding version retention | Semantic search implementation |
-| DB-OD-011 | Foreign key deletion actions | Section 8 completion |
-| DB-OD-012 | User data deletion and retention | Identity and production privacy review |
+| LOG-OD-001 | Email normalization and identity synchronization | Identity implementation |
+| LOG-OD-002 | Brand normalization and collision resolution | Catalog implementation |
+| LOG-OD-003 | Category-specific attribute schema | Catalog implementation |
+| LOG-OD-004 | Variant configuration identity | Catalog implementation |
+| LOG-OD-005 | Identifier namespace and uniqueness policy | Identifier implementation |
+| LOG-OD-006 | Offer identity when external identifiers are unavailable | Offer implementation |
+| LOG-OD-007 | Offer verification and freshness policy | Product comparison release |
+| LOG-OD-008 | Multi-source and field-level provenance requirements | External data integration |
+| LOG-OD-009 | Embedding model and vector dimensions | Semantic search implementation |
+| LOG-OD-010 | Embedding version retention | Semantic search implementation |
+| LOG-OD-011 | Foreign key deletion actions | Physical schema implementation |
+| LOG-OD-012 | User data deletion and retention | Identity and production privacy review |
 
-Open decisions shall be resolved
-at the appropriate implementation
-or database design stage.
+Preliminary decisions shall be reconciled with
+the applicable final design decisions and the
+consolidated open decision register.
+
+Historical logical design identifiers shall
+not be interpreted as additional DB-OD entries.
+
+Any unresolved decision without a corresponding
+consolidated entry shall receive explicit review
+before implementation.
+
 
 ### 4.30 Logical Model Review
 
@@ -22608,7 +22626,7 @@ AI processing.
 
 Final review status:
 
-    Reviewed - Pending Pull Request.
+    Approved - Initial Database Design Baseline.
 
 The initial database design has undergone
 requirements traceability, architecture
@@ -22629,15 +22647,35 @@ Open implementation decisions remain documented
 in Section 18.26 and shall be resolved during
 the applicable architecture and implementation tasks.
 
-Final repository integration remains subject
-to pull request review and approval.
+Repository integration was completed through
+Pull Request #16 into the develop branch.
 
 Database implementation, migration execution,
 security testing, concurrency verification,
 and performance benchmarking remain separate
 implementation responsibilities.
 
+Approval of this document shall not be
+interpreted as successful database implementation
+or production readiness verification.
+
+Version 0.1.0 was approved and integrated
+through Pull Request #16.
+
+Version 0.1.1 introduces documentation and
+decision identifier corrections identified
+during the SSAI-005 architecture decision review.
+
+Version 0.1.1 remains pending repository
+integration and approval.
 ---
+## Appendix A — Database Design Revision History
+
+| Version | Date | Description | Status |
+|---|---|---|---|
+| 0.1.0 | 2026-11-29 | Initial database design covering Sections 1-18. | Approved - Initial Database Design Baseline |
+| 0.1.1 | 2026-12-07 | Corrected review metadata and reconciled preliminary logical decision identifiers with the consolidated decision register during SSAI-005. | Reviewed - Pending Pull Request |
+
 
 End of Document.
 
